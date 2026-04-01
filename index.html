@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Buttercup 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  text-align: center;
+  background: linear-gradient(to bottom, #ffd6e8, #fff);
+}
+
+.screen {
+  display: none;
+  padding: 40px;
+}
+
+.active {
+  display: block;
+  animation: fade 0.6s ease;
+}
+
+@keyframes fade {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+img {
+  width: 200px;
+  margin-top: 30px;
+}
+
+button {
+  padding: 12px 24px;
+  margin: 10px;
+  border-radius: 25px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#no {
+  background: white;
+  color: #ff4d6d;
+  border: 2px solid #ff4d6d;
+}
+
+h1 { color: #ff4d6d; }
+
+p {
+  max-width: 500px;
+  margin: auto;
+  line-height: 1.6;
+}
+
+#share {
+  display: inline-block;
+  margin-top: 20px;
+  background: #25D366;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 20px;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="s1">
+  <img src="https://i.imgur.com/8Km9tLL.png">
+  <h1>Hey Buttercup... 🌸</h1>
+  <p>Tap below… please 🥺</p>
+  <button onclick="start()">Start 💌</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="s2">
+  <img src="https://i.imgur.com/8Km9tLL.png">
+  <h1 id="typing"></h1>
+  <button onclick="next(3)">Continue 👉</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="s3">
+  <img src="https://i.imgur.com/8Km9tLL.png">
+  <h1>You matter to me.</h1>
+  <p>More than my ego, anger, or anything else.</p>
+  <button onclick="next(4)">Next 💭</button>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="screen" id="s4">
+  <img src="https://i.imgur.com/8Km9tLL.png">
+  <h1>I’m really sorry, Buttercup 🥺</h1>
+  <p>
+    I’ll control my anger, speak respectfully, and think before hurting you again.  
+    I will prove it through actions.
+  </p>
+  <button onclick="next(5)">One last thing ❤️</button>
+</div>
+
+<!-- SCREEN 5 -->
+<div class="screen" id="s5">
+  <img src="https://i.imgur.com/8Km9tLL.png">
+  <h1>Please read this...</h1>
+  <p>
+    You are genuinely important to me. Losing you because of my mistakes isn’t something I can accept.  
+    I’m ready to fix things step by step… just don’t give up on me yet 🥺💖
+  </p>
+  <button onclick="next(6)">Final question 💖</button>
+</div>
+
+<!-- SCREEN 6 -->
+<div class="screen" id="s6">
+  <img src="https://i.imgur.com/8Km9tLL.png">
+  <h1>Can you forgive me? 💖</h1>
+  <button onclick="yes()">Yes 💖</button>
+  <button id="no" onmouseover="move()">No 😭</button>
+</div>
+
+<!-- SCREEN 7 -->
+<div class="screen" id="s7">
+  <h1>Thank you Buttercup 🥺💖</h1>
+  <p>I won’t mess this up again. I promise.</p>
+  <a id="share" href="#" onclick="share()">Share 💌</a>
+</div>
+
+<script>
+let text = "I messed up… and I know I hurt you 💔";
+let i = 0;
+
+function start() {
+  document.getElementById("music").play();
+  next(2);
+  typeEffect();
+}
+
+function typeEffect() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeEffect, 40);
+  }
+}
+
+function next(n) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById("s"+n).classList.add("active");
+}
+
+function yes() {
+  next(7);
+  confetti();
+}
+
+function move() {
+  const btn = document.getElementById("no");
+  btn.style.position = "absolute";
+  btn.style.top = Math.random()*window.innerHeight + "px";
+  btn.style.left = Math.random()*window.innerWidth + "px";
+}
+
+function share() {
+  const text = "This is for you 💖 " + window.location.href;
+  window.open("https://wa.me/?text=" + encodeURIComponent(text));
+}
+
+function confetti() {
+  for(let i=0;i<120;i++){
+    let div=document.createElement("div");
+    div.style.position="absolute";
+    div.style.width="8px";
+    div.style.height="8px";
+    div.style.background="pink";
+    div.style.top=Math.random()*window.innerHeight+"px";
+    div.style.left=Math.random()*window.innerWidth+"px";
+    document.body.appendChild(div);
+  }
+}
+</script>
+
+</body>
+</html>
